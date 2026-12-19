@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* --- (CSS Anda persis, ditambah grid panduan atas & utilitas auth) --- */
+    /* --- (CSS Anda persis, ditambah grid panduan atas & logout subtle) --- */
     :root{--primary:#4361ee;--primary-light:#eef2ff;--secondary:#6c757d;--success:#28a745;--danger:#dc3545;--light:#f8f9fa;--dark:#343a40;--white:#ffffff;--border:#e0e0e0;--shadow:0 4px 12px rgba(0,0,0,0.08);--radius:12px;--transition:all 0.3s ease;--redirect-color:#4361ee;--redirect-light:#eef2ff;--popup-color:#ff5722;--popup-light:#fff2ee;--banner-color:#25d366;--banner-light:#f0fff4}
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family:'Inter',sans-serif;background:#f0f2f5;padding:0;margin:0;line-height:1.4;color:#333;font-weight:400}
@@ -51,9 +51,15 @@
     .dropdown-content li{margin-bottom:6px}
     .dropdown-content p{margin:0 0 12px 0}
 
-    /* Bar tombol logout saat sudah login */
-    .logout-bar{display:none;text-align:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
-    .logout-bar.is-visible{display:block}
+    /* Header panel & tombol logout halus */
+    .panel-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+    .panel-top h3{margin-bottom:0}
+    .btn-logout-subtle{width:auto;margin:0;padding:6px 12px;font-size:0.82rem;font-weight:500;background:transparent;color:var(--secondary);border:1px solid var(--border);border-radius:999px}
+    .btn-logout-subtle:hover{color:var(--danger);border-color:rgba(220,53,69,0.35);background:rgba(220,53,69,0.06);opacity:1}
+
+    /* Fallback kartu untuk artikel/berita yang memblokir iframe */
+    .article-fallback{padding:16px;border-radius:8px;background:var(--white);border:1px solid var(--border);margin-bottom:12px;text-align:center}
+    .article-fallback p{font-size:0.88rem;color:var(--secondary);margin:6px 0 12px}
 
     small{color:var(--secondary);font-size:0.85rem;display:block;margin-bottom:10px}
     ol{padding-left:20px;margin:10px 0}
@@ -87,9 +93,9 @@
     .lazy-indicator .dot:nth-child(3){animation-delay:.6s}
     @keyframes pulse{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
     @media (max-width:720px){.guides-grid{grid-template-columns:1fr}}
-    @media (max-width:520px){.container{padding:15px}.box{padding:20px}h3{font-size:1.3rem}input,button,textarea{padding:12px 14px}.button-group{flex-direction:column}.setting-group{padding:12px}}
+    @media (max-width:520px){.container{padding:15px}.box{padding:20px}h3{font-size:1.3rem}input,button,textarea{padding:12px 14px}.button-group{flex-direction:column}.setting-group{padding:12px}.btn-logout-subtle{padding:6px 10px}}
     @media (max-width:360px){.container{padding:8px}.box{padding:15px}h3{font-size:1.1rem}input,button,textarea{padding:10px 12px;font-size:0.9rem}.method-indicator{display:block;margin-left:0;margin-top:5px}}
-    @media (prefers-color-scheme:dark){body{background-color:#121212;color:#ffffff}.box{background-color:#1e1e1e;color:#ffffff;box-shadow:0 4px 12px rgba(0,0,0,.4);border:1px solid #ddd}h3,h4{color:#ffffff}input,button,textarea{background-color:#2c2c2c;color:#ffffff;border:1px solid #555}input:focus,textarea:focus{border-color:#5a74ff;box-shadow:0 0 0 3px rgba(90,116,255,.25)}.link-box{background-color:#3a4b99;color:#e0e0e0}#loading,#notif,#error{background-color:#333;color:#f0f0f0}.btn-copy{background:#555}.btn-open{background:#38c172}.redirect-settings,.popup-settings,.banner-settings{border-left-color:#5a74ff;background-color:#3a4b99}.popup-settings{border-left-color:#ff7d42;background-color:#3b281f}.banner-settings{border-left-color:#48a66f;background-color:#204c31}}
+    @media (prefers-color-scheme:dark){body{background-color:#121212;color:#ffffff}.box{background-color:#1e1e1e;color:#ffffff;box-shadow:0 4px 12px rgba(0,0,0,.4);border:1px solid #ddd}h3,h4{color:#ffffff}input,button,textarea{background-color:#2c2c2c;color:#ffffff;border:1px solid #555}input:focus,textarea:focus{border-color:#5a74ff;box-shadow:0 0 0 3px rgba(90,116,255,.25)}.link-box{background-color:#3a4b99;color:#e0e0e0}#loading,#notif,#error{background-color:#333;color:#f0f0f0}.btn-copy{background:#555}.btn-open{background:#38c172}.redirect-settings,.popup-settings,.banner-settings{border-left-color:#5a74ff;background-color:#3a4b99}.popup-settings{border-left-color:#ff7d42;background-color:#3b281f}.banner-settings{border-left-color:#48a66f;background-color:#204c31}.btn-logout-subtle{background:transparent;border-color:#555}.article-fallback{background-color:#262626;border-color:#444}}
     @media (prefers-color-scheme:dark){
       .box,
       .box h3,
@@ -115,7 +121,7 @@
       <div id="guideUseContent" class="dropdown-content">
         <ol>
           <li>Login / daftar pakai email dan password</li>
-          <li>Tempel link video TikTok / YouTube (tidak perlu embed)</li>
+          <li>Tempel link video (YouTube, TikTok, Vimeo, Dailymotion) atau berita/artikel</li>
           <li>Tempel link tujuan (misal link produk / website)</li>
           <li>Klik <b>Simpan</b> → muncul preview &amp; link publik</li>
           <li>Copy link publik, bagikan ke orang lain</li>
@@ -129,13 +135,13 @@
         <span class="arrow">▶</span>
       </div>
       <div id="guideWhyContent" class="dropdown-content">
-        <p>Website ini adalah alat andalan bagi Anda yang ingin <b>meningkatkan konversi</b> dari berbagai platform, seperti TikTok dan YouTube. Cukup dengan menautkan video yang relevan dengan produk Anda, Anda bisa mengarahkan audiens langsung ke link penjualan atau promosi Anda.</p>
+        <p>Website ini adalah alat andalan bagi Anda yang ingin <b>meningkatkan konversi</b> dari berbagai platform, seperti TikTok, YouTube, maupun artikel berita. Cukup dengan menautkan media yang relevan dengan produk Anda, Anda bisa mengarahkan audiens langsung ke link penjualan atau promosi Anda.</p>
         <h4>Cocok untuk Berbagai Promosi:</h4>
         <ul>
           <li><b>Promosi Afiliasi</b>: Kombinasikan video unboxing produk viral dengan link afiliasi Anda.</li>
-          <li><b>Promosi Website/Blog</b>: Gunakan cuplikan video inspiratif untuk menarik pengunjung ke artikel blog Anda.</li>
+          <li><b>Promosi Website/Blog</b>: Gunakan cuplikan video atau artikel berita untuk menarik pengunjung.</li>
           <li><b>Promosi Produk Sendiri</b>: Tampilkan video demo produk terbaru Anda dan arahkan audiens ke halaman pembelian.</li>
-          <li><b>Mengumpulkan Leads</b>: Gunakan video edukatif dan arahkan mereka ke formulir pendaftaran newsletter Anda.</li>
+          <li><b>Mengumpulkan Leads</b>: Gunakan konten edukatif dan arahkan mereka ke formulir pendaftaran newsletter Anda.</li>
         </ul>
         <p>Dengan website ini, Anda tidak hanya mempromosikan, tetapi juga menciptakan pengalaman yang <b>efektif dan terencana</b>.</p>
       </div>
@@ -165,9 +171,12 @@
 
   <!-- Panel utama (hanya tampil saat sudah login) -->
   <div id="panel" class="box" style="display:none;">
-    <h3>Buat / Update Link</h3>
-    <small>📌 Tempel link video <b>apa saja</b> (TikTok / YouTube) — otomatis dikonversi jadi embed.</small>
-    <input id="videoLink" type="url" placeholder="Link Video TikTok / YouTube">
+    <div class="panel-top">
+      <h3>Buat / Update Link</h3>
+      <button type="button" class="btn-logout-subtle" onclick="logout()">Logout</button>
+    </div>
+    <small>📌 Tempel link video (YouTube, TikTok, Vimeo, Dailymotion) atau berita/artikel — otomatis diproses.</small>
+    <input id="videoLink" type="url" placeholder="Link Video / Berita / Artikel">
     <input id="targetLink" type="url" placeholder="Link Tujuan">
 
     <!-- Pengaturan Redirect -->
@@ -256,13 +265,6 @@
     </div>
   </div>
 
-  <!-- Tombol Logout (hanya tampil saat sudah login) -->
-  <div id="logoutBar" class="logout-bar">
-    <button onclick="logout()" style="background: var(--danger); max-width: 200px; margin: 0 auto;">
-      Logout
-    </button>
-  </div>
-
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
     import {
@@ -296,12 +298,10 @@
     const lazyText = document.getElementById('lazyText');
     const authBox = document.getElementById('authBox');
     const panel = document.getElementById('panel');
-    const logoutBar = document.getElementById('logoutBar');
 
     function setAuthUI(isLoggedIn) {
       authBox.style.display = isLoggedIn ? 'none' : 'block';
       panel.style.display = isLoggedIn ? 'block' : 'none';
-      logoutBar.classList.toggle('is-visible', isLoggedIn);
     }
 
     // Dropdown grid toggle (klik & keyboard)
@@ -339,7 +339,12 @@
     });
 
     function isValidUrl(string) {
-      try { new URL(string); return true; } catch (_) { return false; }
+      try {
+        const u = new URL(string);
+        return u.protocol === 'http:' || u.protocol === 'https:';
+      } catch (_) {
+        return false;
+      }
     }
 
     async function convertTikTokToLong(url) {
@@ -395,28 +400,104 @@
       }
     }
 
+    function detectMediaType(url) {
+      const u = url.toLowerCase();
+      if (u.includes('youtube.com') || u.includes('youtu.be')) return 'YouTube';
+      if (u.includes('tiktok.com')) return 'TikTok';
+      if (u.includes('vimeo.com')) return 'Vimeo';
+      if (u.includes('dailymotion.com') || u.includes('dai.ly')) return 'Dailymotion';
+      return 'Artikel / Berita';
+    }
+
     function convertToEmbed(url) {
       try {
-        if (url.includes("youtube.com/watch?v=") || url.includes("youtube.com/shorts/") || url.includes("youtube.com/embed/")) {
-          const id = new URL(url).searchParams.get("v")
+        const parsed = new URL(url);
+        const host = parsed.hostname.toLowerCase();
+
+        // YouTube
+        if (host.includes("youtube.com") || host.includes("youtu.be")) {
+          const id = parsed.searchParams.get("v")
             || (url.split("shorts/")[1] && url.split("shorts/")[1].split(/[?&]/)[0])
-            || (url.split("embed/")[1] && url.split("embed/")[1].split(/[?&]/)[0]);
+            || (url.split("embed/")[1] && url.split("embed/")[1].split(/[?&]/)[0])
+            || (host.includes("youtu.be") && parsed.pathname.replace("/", "").split(/[?&]/)[0]);
           if (id) return `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&controls=0`;
         }
-        if (url.includes("youtu.be/")) {
-          const id = url.split("youtu.be/")[1].split(/[?&]/)[0];
-          return `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&controls=0`;
-        }
-        if (url.includes("tiktok.com")) {
+
+        // TikTok
+        if (host.includes("tiktok.com")) {
           const m = url.match(/\/video\/(\d+)/);
           if (m && m[1]) {
             return `https://www.tiktok.com/embed/v2/${m[1]}`;
           }
         }
+
+        // Vimeo
+        if (host.includes("vimeo.com")) {
+          const m = parsed.pathname.match(/\/(?:video\/)?(\d+)/);
+          if (m && m[1]) {
+            return `https://player.vimeo.com/video/${m[1]}`;
+          }
+        }
+
+        // Dailymotion
+        if (host.includes("dailymotion.com") || host.includes("dai.ly")) {
+          const m = parsed.pathname.match(/\/video\/([a-zA-Z0-9]+)/) || (host.includes("dai.ly") ? [null, parsed.pathname.replace("/", "")] : null);
+          if (m && m[1]) {
+            return `https://www.dailymotion.com/embed/video/${m[1]}`;
+          }
+        }
+
+        // Berita / Artikel / Web umum (diizinkan sebagai iframe)
+        return url;
       } catch (e) {
         console.error("convertToEmbed error:", e);
       }
       return url;
+    }
+
+    function renderPreview(videoLink, finalLink, settings) {
+      const mediaType = detectMediaType(videoLink);
+      const embedUrl = convertToEmbed(videoLink);
+      const isArticleOrWeb = mediaType === 'Artikel / Berita';
+
+      let methodsInfo = '';
+      if (settings) {
+        methodsInfo = `<div style="margin-top:10px;font-size:0.8rem;color:var(--secondary);">`;
+        methodsInfo += `<span style="background:var(--primary-light);color:var(--primary);padding:3px 8px;border-radius:12px;margin-right:5px;">📰 ${mediaType}</span>`;
+        if (settings.redirectEnabled !== false) methodsInfo += `<span style="background:var(--redirect-light);color:var(--redirect-color);padding:3px 8px;border-radius:12px;margin-right:5px;">⏱️ Redirect: ${settings.redirectTime||15} detik</span>`;
+        if (settings.popupEnabled !== false) methodsInfo += `<span style="background:var(--popup-light);color:var(--popup-color);padding:3px 8px;border-radius:12px;margin-right:5px;">🪟 Popup: ${settings.popupTime||10}s/${settings.popupDuration||5}s</span>`;
+        if (settings.bannerEnabled !== false) methodsInfo += `<span style="background:var(--banner-light);color:var(--banner-color);padding:3px 8px;border-radius:12px;">📢 Banner: Aktif</span>`;
+        methodsInfo += `</div>`;
+      }
+
+      const mediaBlock = isArticleOrWeb
+        ? `
+          <div class="video-preview">
+            <iframe src="${embedUrl}" sandbox="allow-scripts allow-same-origin allow-popups" referrerpolicy="no-referrer"></iframe>
+          </div>
+          <div class="article-fallback">
+            <strong>Media Artikel / Berita</strong>
+            <p>Jika situs berita memblokir tampilan embed di dalam frame, pengunjung tetap bisa membuka sumbernya langsung.</p>
+            <button type="button" class="btn-open" style="max-width:240px;margin:0 auto;" onclick="window.open('${videoLink}', '_blank')">Buka Sumber Berita</button>
+          </div>
+        `
+        : `
+          <div class="video-preview">
+            <iframe src="${embedUrl}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+          </div>
+        `;
+
+      preview.innerHTML = `
+        ${mediaBlock}
+        <div class="link-box">
+          <a href="${finalLink}" target="_blank">${finalLink}</a>
+        </div>
+        ${methodsInfo}
+        <div class="button-group">
+          <button class="btn-copy" onclick="copyToClipboard('${finalLink}')">Salin Link</button>
+          <button class="btn-open" onclick="window.open('${finalLink}', '_blank')">Buka Link</button>
+        </div>
+      `;
     }
 
     window.login = async () => {
@@ -483,29 +564,7 @@
         document.getElementById('bannerSettings').classList.toggle('visible', document.getElementById('bannerEnabled').checked);
       }
 
-      const embedUrl = convertToEmbed(docData.videoLink || '');
-      let methodsInfo = '';
-      if (docData.settings) {
-        methodsInfo = `<div style="margin-top:10px;font-size:0.8rem;color:var(--secondary);">`;
-        if (docData.settings.redirectEnabled !== false) methodsInfo += `<span style="background:var(--redirect-light);color:var(--redirect-color);padding:3px 8px;border-radius:12px;margin-right:5px;">⏱️ Redirect: ${docData.settings.redirectTime||15} detik</span>`;
-        if (docData.settings.popupEnabled !== false) methodsInfo += `<span style="background:var(--popup-light);color:var(--popup-color);padding:3px 8px;border-radius:12px;margin-right:5px;">🪟 Popup: ${docData.settings.popupTime||10}s/${docData.settings.popupDuration||5}s</span>`;
-        if (docData.settings.bannerEnabled !== false) methodsInfo += `<span style="background:var(--banner-light);color:var(--banner-color);padding:3px 8px;border-radius:12px;">📢 Banner: Aktif</span>`;
-        methodsInfo += `</div>`;
-      }
-
-      preview.innerHTML = `
-        <div class="video-preview">
-          <iframe src="${embedUrl}" allow="autoplay; fullscreen" allowfullscreen></iframe>
-        </div>
-        <div class="link-box">
-          <a href="${finalLink}" target="_blank">${finalLink}</a>
-        </div>
-        ${methodsInfo}
-        <div class="button-group">
-          <button class="btn-copy" onclick="copyToClipboard('${finalLink}')">Salin Link</button>
-          <button class="btn-open" onclick="window.open('${finalLink}', '_blank')">Buka Link</button>
-        </div>
-      `;
+      renderPreview(docData.videoLink || '', finalLink, docData.settings);
     }
 
     window.saveLink = async () => {
@@ -513,7 +572,7 @@
       const targetLink = document.getElementById('targetLink').value.trim();
 
       if(!rawVideoLink || !targetLink) { alert("Isi semua field"); return; }
-      if(!isValidUrl(rawVideoLink) || !isValidUrl(targetLink)) { alert("Pastikan kedua link valid"); return; }
+      if(!isValidUrl(rawVideoLink) || !isValidUrl(targetLink)) { alert("Pastikan kedua link valid (http/https)"); return; }
 
       const redirectEnabled = document.getElementById('redirectEnabled').checked;
       const redirectTime = parseInt(document.getElementById('redirectTime').value) || 15;
@@ -571,28 +630,8 @@
           await updateDoc(ref, { videoLink: rawVideoLink, targetLink, settings });
         }
 
-        const embedUrl = convertToEmbed(rawVideoLink);
         const finalLink = `${location.origin}/show.html?id=${authLink}`;
-
-        let methodsInfo = `<div style="margin-top: 10px; font-size: 0.8rem; color: var(--secondary);">`;
-        if (redirectEnabled) methodsInfo += `<span style="background: var(--redirect-light); color: var(--redirect-color); padding: 3px 8px; border-radius: 12px; margin-right: 5px;">⏱️ Redirect: ${redirectTime} detik</span>`;
-        if (popupEnabled) methodsInfo += `<span style="background: var(--popup-light); color: var(--popup-color); padding: 3px 8px; border-radius: 12px; margin-right: 5px;">🪟 Popup: ${popupTime}s/${popupDuration}s</span>`;
-        if (bannerEnabled) methodsInfo += `<span style="background: var(--banner-light); color: var(--banner-color); padding: 3px 8px; border-radius: 12px;">📢 Banner: Aktif</span>`;
-        methodsInfo += `</div>`;
-
-        preview.innerHTML = `
-          <div class="video-preview">
-            <iframe src="${embedUrl}" allow="autoplay; fullscreen" allowfullscreen></iframe>
-          </div>
-          <div class="link-box">
-            <a href="${finalLink}" target="_blank">${finalLink}</a>
-          </div>
-          ${methodsInfo}
-          <div class="button-group">
-            <button class="btn-copy" onclick="copyToClipboard('${finalLink}')">Salin Link</button>
-            <button class="btn-open" onclick="window.open('${finalLink}', '_blank')">Buka Link</button>
-          </div>
-        `;
+        renderPreview(rawVideoLink, finalLink, settings);
 
         notif.style.display = 'block';
         setTimeout(()=>{ notif.style.display = 'none'; }, 3000);
