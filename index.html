@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* --- (CSS Anda persis, tidak diubah) --- */
+    /* --- (CSS Anda persis, ditambah grid panduan atas & utilitas auth) --- */
     :root{--primary:#4361ee;--primary-light:#eef2ff;--secondary:#6c757d;--success:#28a745;--danger:#dc3545;--light:#f8f9fa;--dark:#343a40;--white:#ffffff;--border:#e0e0e0;--shadow:0 4px 12px rgba(0,0,0,0.08);--radius:12px;--transition:all 0.3s ease;--redirect-color:#4361ee;--redirect-light:#eef2ff;--popup-color:#ff5722;--popup-light:#fff2ee;--banner-color:#25d366;--banner-light:#f0fff4}
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family:'Inter',sans-serif;background:#f0f2f5;padding:0;margin:0;line-height:1.4;color:#333;font-weight:400}
@@ -37,14 +37,24 @@
     #loading{display:none;background-color:rgba(0,0,0,0.05);color:var(--secondary)}
     #notif{display:none;background-color:rgba(40,167,69,0.1);color:var(--success)}
     #error{display:none;background-color:rgba(220,53,69,0.1);color:var(--danger)}
-    .dropdown-header{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:600;color:var(--dark);padding:5px 0}
-    .dropdown-header .arrow{font-size:1.2em;transition:transform .3s ease;font-weight:bold;color:var(--primary)}
+
+    /* Grid 2 dropdown panduan di bagian atas */
+    .guides-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
+    .guides-grid .dropdown-container{margin-bottom:0}
+    .dropdown-header{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:600;color:var(--dark);padding:5px 0;gap:8px}
+    .dropdown-header h3{margin-bottom:0;font-size:1rem}
+    .dropdown-header .arrow{font-size:1.1em;transition:transform .3s ease;font-weight:bold;color:var(--primary);flex-shrink:0}
     .dropdown-header.open .arrow{transform:rotate(90deg)}
-    .dropdown-content{display:none;margin-top:15px;line-height:1.6;color:var(--secondary);font-size:0.95em}
+    .dropdown-content{display:none;margin-top:12px;line-height:1.6;color:var(--secondary);font-size:0.92em}
     .dropdown-content.show{display:block}
-    .dropdown-content ul{padding-left:20px;margin:10px 0}
-    .dropdown-content li{margin-bottom:8px}
-    .dropdown-content p{margin:0 0 15px 0}
+    .dropdown-content ul,.dropdown-content ol{padding-left:20px;margin:8px 0}
+    .dropdown-content li{margin-bottom:6px}
+    .dropdown-content p{margin:0 0 12px 0}
+
+    /* Bar tombol logout saat sudah login */
+    .logout-bar{display:none;text-align:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+    .logout-bar.is-visible{display:block}
+
     small{color:var(--secondary);font-size:0.85rem;display:block;margin-bottom:10px}
     ol{padding-left:20px;margin:10px 0}
     ol li{margin-bottom:10px}
@@ -76,26 +86,63 @@
     .lazy-indicator .dot:nth-child(2){animation-delay:.3s}
     .lazy-indicator .dot:nth-child(3){animation-delay:.6s}
     @keyframes pulse{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+    @media (max-width:720px){.guides-grid{grid-template-columns:1fr}}
     @media (max-width:520px){.container{padding:15px}.box{padding:20px}h3{font-size:1.3rem}input,button,textarea{padding:12px 14px}.button-group{flex-direction:column}.setting-group{padding:12px}}
     @media (max-width:360px){.container{padding:8px}.box{padding:15px}h3{font-size:1.1rem}input,button,textarea{padding:10px 12px;font-size:0.9rem}.method-indicator{display:block;margin-left:0;margin-top:5px}}
     @media (prefers-color-scheme:dark){body{background-color:#121212;color:#ffffff}.box{background-color:#1e1e1e;color:#ffffff;box-shadow:0 4px 12px rgba(0,0,0,.4);border:1px solid #ddd}h3,h4{color:#ffffff}input,button,textarea{background-color:#2c2c2c;color:#ffffff;border:1px solid #555}input:focus,textarea:focus{border-color:#5a74ff;box-shadow:0 0 0 3px rgba(90,116,255,.25)}.link-box{background-color:#3a4b99;color:#e0e0e0}#loading,#notif,#error{background-color:#333;color:#f0f0f0}.btn-copy{background:#555}.btn-open{background:#38c172}.redirect-settings,.popup-settings,.banner-settings{border-left-color:#5a74ff;background-color:#3a4b99}.popup-settings{border-left-color:#ff7d42;background-color:#3b281f}.banner-settings{border-left-color:#48a66f;background-color:#204c31}}
-@media (prefers-color-scheme:dark){
-  .box, 
-  .box h3,
-  .box h4,
-  .box label,
-  .box p,
-  .box span {
-    color:#fff !important;
-  }
-}
-    
+    @media (prefers-color-scheme:dark){
+      .box,
+      .box h3,
+      .box h4,
+      .box label,
+      .box p,
+      .box span {
+        color:#fff !important;
+      }
+    }
   </style>
 </head>
 <body>
 
 <div class="container">
-  <!-- Box Login -->
+  <!-- Grid 2 Dropdown di Bagian Atas: Cara Pakai & Kenapa Ini Penting -->
+  <div class="guides-grid">
+    <div class="box dropdown-container">
+      <div class="dropdown-header" data-target="guideUseContent" role="button" tabindex="0" aria-expanded="false">
+        <h3>Cara Penggunaan 📝</h3>
+        <span class="arrow">▶</span>
+      </div>
+      <div id="guideUseContent" class="dropdown-content">
+        <ol>
+          <li>Login / daftar pakai email dan password</li>
+          <li>Tempel link video TikTok / YouTube (tidak perlu embed)</li>
+          <li>Tempel link tujuan (misal link produk / website)</li>
+          <li>Klik <b>Simpan</b> → muncul preview &amp; link publik</li>
+          <li>Copy link publik, bagikan ke orang lain</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="box dropdown-container">
+      <div class="dropdown-header" data-target="guideWhyContent" role="button" tabindex="0" aria-expanded="false">
+        <h3>Mengapa Ini Penting? 🚀</h3>
+        <span class="arrow">▶</span>
+      </div>
+      <div id="guideWhyContent" class="dropdown-content">
+        <p>Website ini adalah alat andalan bagi Anda yang ingin <b>meningkatkan konversi</b> dari berbagai platform, seperti TikTok dan YouTube. Cukup dengan menautkan video yang relevan dengan produk Anda, Anda bisa mengarahkan audiens langsung ke link penjualan atau promosi Anda.</p>
+        <h4>Cocok untuk Berbagai Promosi:</h4>
+        <ul>
+          <li><b>Promosi Afiliasi</b>: Kombinasikan video unboxing produk viral dengan link afiliasi Anda.</li>
+          <li><b>Promosi Website/Blog</b>: Gunakan cuplikan video inspiratif untuk menarik pengunjung ke artikel blog Anda.</li>
+          <li><b>Promosi Produk Sendiri</b>: Tampilkan video demo produk terbaru Anda dan arahkan audiens ke halaman pembelian.</li>
+          <li><b>Mengumpulkan Leads</b>: Gunakan video edukatif dan arahkan mereka ke formulir pendaftaran newsletter Anda.</li>
+        </ul>
+        <p>Dengan website ini, Anda tidak hanya mempromosikan, tetapi juga menciptakan pengalaman yang <b>efektif dan terencana</b>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Box Login (hanya tampil saat belum login) -->
   <div id="authBox" class="box">
     <h3>Login / Daftar</h3>
     <input id="email" type="email" placeholder="Email">
@@ -106,7 +153,7 @@
         Lupa Kata Sandi?
       </a>
     </div>
-    
+
     <!-- Indikator Lazy Loading -->
     <div id="lazyIndicator" class="lazy-indicator" style="display: none;">
       <div class="dot"></div>
@@ -115,34 +162,14 @@
       <div id="lazyText" style="margin-left: 10px; font-size: 0.9rem;"></div>
     </div>
   </div>
-  
-  <!-- Dropdown Penjelasan untuk Afiliator -->
-  <div class="box dropdown-container">
-    <div id="dropdownHeader" class="dropdown-header">
-      <h3>Mengapa Website Ini Penting untuk Anda? 🚀</h3>
-      <span class="arrow">▶</span>
-    </div>
-    <div id="dropdownContent" class="dropdown-content">
-      <p>Website ini adalah alat andalan bagi Anda yang ingin <b>meningkatkan konversi</b> dari berbagai platform, seperti TikTok dan YouTube. Cukup dengan menautkan video yang relevan dengan produk Anda, Anda bisa mengarahkan audiens langsung ke link penjualan atau promosi Anda.</p>
-      
-      <h4>Cocok untuk Berbagai Promosi:</h4>
-      <ul>
-        <li><b>Promosi Afiliasi</b>: Kombinasikan video unboxing produk viral dengan link afiliasi Anda.</li>
-        <li><b>Promosi Website/Blog</b>: Gunakan cuplikan video inspiratif untuk menarik pengunjung ke artikel blog Anda.</li>
-        <li><b>Promosi Produk Sendiri</b>: Tampilkan video demo produk terbaru Anda dan arahkan audiens ke halaman pembelian.</li>
-        <li><b>Mengumpulan Leads</b>: Gunakan video edukatif dan arahkan mereka ke formulir pendaftaran newsletter Anda.</li>
-      </ul>
-      <p>Dengan website ini, Anda tidak hanya mempromosikan, tetapi juga menciptakan pengalaman yang <b>efektif dan terencana</b>.</p>
-    </div>
-  </div>
 
-  <!-- Panel utama -->
+  <!-- Panel utama (hanya tampil saat sudah login) -->
   <div id="panel" class="box" style="display:none;">
     <h3>Buat / Update Link</h3>
     <small>📌 Tempel link video <b>apa saja</b> (TikTok / YouTube) — otomatis dikonversi jadi embed.</small>
     <input id="videoLink" type="url" placeholder="Link Video TikTok / YouTube">
     <input id="targetLink" type="url" placeholder="Link Tujuan">
-    
+
     <!-- Pengaturan Redirect -->
     <h4 style="margin-top: 20px;">⚙️ Pengaturan Redirect <span class="method-indicator redirect-indicator">Redirect Otomatis</span></h4>
     <div class="setting-group redirect-settings">
@@ -153,7 +180,7 @@
         </label>
         <span class="toggle-label">Aktifkan Redirect Otomatis</span>
       </div>
-      
+
       <div id="redirectSettings" class="visible">
         <div class="setting-group">
           <label for="redirectTime">Waktu Redirect Otomatis (detik):</label>
@@ -161,7 +188,7 @@
         </div>
       </div>
     </div>
-    
+
     <!-- Metode Popup -->
     <div class="setting-group popup-settings">
       <div class="toggle-container">
@@ -171,7 +198,7 @@
         </label>
         <span class="toggle-label">Aktifkan Popup Iklan <span class="method-indicator popup-indicator">Popup</span></span>
       </div>
-      
+
       <div id="popupSettings" class="visible">
         <div class="setting-group">
           <label for="popupTime">Waktu Muncul Popup (detik):</label>
@@ -195,7 +222,7 @@
         </div>
       </div>
     </div>
-    
+
     <!-- Metode Banner -->
     <div class="setting-group banner-settings">
       <div class="toggle-container">
@@ -205,7 +232,7 @@
         </label>
         <span class="toggle-label">Aktifkan Banner Bawah <span class="method-indicator banner-indicator">Banner</span></span>
       </div>
-      
+
       <div id="bannerSettings" class="visible">
         <div class="setting-group">
           <label for="bannerText">Teks Banner:</label>
@@ -217,7 +244,7 @@
         </div>
       </div>
     </div>
-    
+
     <button onclick="saveLink()">Simpan</button>
     <div id="loading">⏳ Menyimpan...</div>
     <div id="notif">✅ Link berhasil disimpan</div>
@@ -229,19 +256,8 @@
     </div>
   </div>
 
-  <!-- Cara pakai -->
-  <div class="box">
-    <h3>Cara Penggunaan 📝</h3>
-    <ol>
-      <li>Login / daftar pakai email dan password</li>
-      <li>Tempel link video TikTok / YouTube (tidak perlu embed)</li>
-      <li>Tempel link tujuan (misal link produk / website)</li>
-      <li>Klik <b>Simpan</b> → muncul preview & link publik</li>
-      <li>Copy link publik, bagikan ke orang lain</li>
-    </ol>
-  </div>
-  
-  <div style="text-align: center; margin-top: 25px; padding-top: 15px; border-top: 1px solid var(--border);">
+  <!-- Tombol Logout (hanya tampil saat sudah login) -->
+  <div id="logoutBar" class="logout-bar">
     <button onclick="logout()" style="background: var(--danger); max-width: 200px; margin: 0 auto;">
       Logout
     </button>
@@ -249,16 +265,15 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-    import { 
-      getAuth, createUserWithEmailAndPassword, 
+    import {
+      getAuth, createUserWithEmailAndPassword,
       signInWithEmailAndPassword, onAuthStateChanged,
-      sendPasswordResetEmail, signOut 
+      sendPasswordResetEmail, signOut
     } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
-    import { 
-      getFirestore, collection, addDoc, query, where, getDocs, updateDoc, doc 
+    import {
+      getFirestore, collection, addDoc, query, where, getDocs, updateDoc, doc
     } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
-    // Konfigurasi Firebase (tetap seperti Anda berikan)
     const firebaseConfig = {
       apiKey: "AIzaSyBUgD15-9V1H2j3F4zFdMgg2q4bxP5bDyM",
       authDomain: "fypt-1000.firebaseapp.com",
@@ -279,13 +294,32 @@
     const errorBox = document.getElementById('error');
     const lazyIndicator = document.getElementById('lazyIndicator');
     const lazyText = document.getElementById('lazyText');
+    const authBox = document.getElementById('authBox');
+    const panel = document.getElementById('panel');
+    const logoutBar = document.getElementById('logoutBar');
 
-    // dropdown toggle
-    document.getElementById('dropdownHeader').addEventListener('click', function() {
-      const content = document.getElementById('dropdownContent');
-      const header = document.getElementById('dropdownHeader');
-      content.classList.toggle('show');
-      header.classList.toggle('open');
+    function setAuthUI(isLoggedIn) {
+      authBox.style.display = isLoggedIn ? 'none' : 'block';
+      panel.style.display = isLoggedIn ? 'block' : 'none';
+      logoutBar.classList.toggle('is-visible', isLoggedIn);
+    }
+
+    // Dropdown grid toggle (klik & keyboard)
+    document.querySelectorAll('.dropdown-header[data-target]').forEach((header) => {
+      const toggle = () => {
+        const content = document.getElementById(header.dataset.target);
+        if (!content) return;
+        const isOpen = content.classList.toggle('show');
+        header.classList.toggle('open', isOpen);
+        header.setAttribute('aria-expanded', String(isOpen));
+      };
+      header.addEventListener('click', toggle);
+      header.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle();
+        }
+      });
     });
 
     // toggles
@@ -308,17 +342,9 @@
       try { new URL(string); return true; } catch (_) { return false; }
     }
 
-    /**
-     * convertTikTokToLong(url)
-     *  - 1) Manual parsing (if username + id present)
-     *  - 2) oEmbed resmi TikTok (ambil author_url + id)
-     *  - 3) Redirect following (fetch with redirect: 'follow')
-     * Jika semua gagal, kembalikan URL asli.
-     */
     async function convertTikTokToLong(url) {
       try {
         const original = url;
-        // Try to parse path for username + video id
         try {
           const u = new URL(url);
           const path = u.pathname || '';
@@ -329,31 +355,25 @@
           }
         } catch(e){ /* ignore */ }
 
-        // 2) oEmbed resmi TikTok (jika diizinkan CORS)
         try {
           const oembedUrl = `https://www.tiktok.com/oembed?url=${encodeURIComponent(original)}`;
           const res = await fetch(oembedUrl, { method: 'GET' });
           if (res.ok) {
             const j = await res.json();
-            // j.author_url misal: https://www.tiktok.com/@username
             const authorUrl = j.author_url || null;
-            // id dari j.html
             const idFromHtml = j.html && j.html.match(/video\/(\d+)/) ? j.html.match(/video\/(\d+)/)[1] : null;
             if (authorUrl && idFromHtml) {
               return `${authorUrl.replace(/\/$/, '')}/video/${idFromHtml}`;
             }
           }
         } catch (e) {
-          // oEmbed mungkin diblokir oleh CORS di beberapa env; lanjut ke metode berikutnya
           console.warn('oEmbed gagal atau CORS - lanjut ke redirect:', e);
         }
 
-        // 3) Redirect following (coba ikuti redirect short link)
         try {
           const resp = await fetch(original, { method: 'GET', redirect: 'follow' });
           const finalUrl = resp.url || original;
           if (finalUrl && finalUrl.includes('tiktok.com') && finalUrl.includes('/video/')) {
-            // Try to canonicalize to @username/video/id if possible
             try {
               const fu = new URL(finalUrl);
               const userMatch = fu.pathname.match(/@([^/]+)/);
@@ -368,7 +388,6 @@
           console.warn('Redirect follow gagal:', e);
         }
 
-        console.warn('Semua metode gagal — kembalikan URL asli');
         return original;
       } catch (err) {
         console.error('convertTikTokToLong error:', err);
@@ -376,48 +395,18 @@
       }
     }
 
-    // convertToEmbed: untuk preview (mengembalikan URL iframe embed)
     function convertToEmbed(url) {
       try {
-        // YouTube
         if (url.includes("youtube.com/watch?v=") || url.includes("youtube.com/shorts/") || url.includes("youtube.com/embed/")) {
-          const id = new URL(url).searchParams.get("v") || (url.split("shorts/")[1] && url.split("shorts/")[1].split(/[?&]/)[0]) || (url.split("embed/")[1] && url.split("embed/")[1].split(/[?&]/)[0]);
+          const id = new URL(url).searchParams.get("v")
+            || (url.split("shorts/")[1] && url.split("shorts/")[1].split(/[?&]/)[0])
+            || (url.split("embed/")[1] && url.split("embed/")[1].split(/[?&]/)[0]);
           if (id) return `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&controls=0`;
         }
         if (url.includes("youtu.be/")) {
           const id = url.split("youtu.be/")[1].split(/[?&]/)[0];
           return `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&controls=0`;
         }
-        async function convertYouTubeToLong(url) {
-  try {
-    const u = new URL(url);
-
-    // youtu.be/xxxx → watch?v=xxxx
-    if (u.hostname.includes("youtu.be")) {
-      const id = u.pathname.replace("/", "");
-      if (id) return `https://www.youtube.com/watch?v=${id}`;
-    }
-
-    // youtube.com/shorts/xxxx → watch?v=xxxx
-    if (u.hostname.includes("youtube.com") && u.pathname.includes("/shorts/")) {
-      const id = u.pathname.split("/shorts/")[1].split(/[?&]/)[0];
-      if (id) return `https://www.youtube.com/watch?v=${id}`;
-    }
-
-    // youtube.com/embed/xxxx → watch?v=xxxx
-    if (u.hostname.includes("youtube.com") && u.pathname.includes("/embed/")) {
-      const id = u.pathname.split("/embed/")[1].split(/[?&]/)[0];
-      if (id) return `https://www.youtube.com/watch?v=${id}`;
-    }
-
-    // youtube.com/watch?v=xxxx → sudah long
-    return url;
-  } catch (e) {
-    console.error("convertYouTubeToLong error:", e);
-    return url;
-  }  
-        }
-        // TikTok: gunakan embed v2 iframe (stabil untuk preview)
         if (url.includes("tiktok.com")) {
           const m = url.match(/\/video\/(\d+)/);
           if (m && m[1]) {
@@ -430,7 +419,6 @@
       return url;
     }
 
-    // AUTH
     window.login = async () => {
       const email = document.getElementById('email').value.trim();
       const password = document.getElementById('password').value.trim();
@@ -454,13 +442,14 @@
 
     onAuthStateChanged(auth, async (user) => {
       if (user) {
-        document.getElementById('authBox').style.display = 'none';
-        document.getElementById('panel').style.display = 'block';
+        setAuthUI(true);
         loadMyPost();
+      } else {
+        setAuthUI(false);
+        preview.textContent = "Belum ada postingan";
       }
     });
 
-    // Load user's post (preview)
     async function loadMyPost() {
       preview.innerHTML = "⏳ Memuat...";
       const q = query(collection(db, "links"), where("owner", "==", auth.currentUser.uid));
@@ -473,7 +462,6 @@
       const docData = snap.docs[0].data();
       const finalLink = `${location.origin}/show.html?id=${docData.authLink}`;
 
-      // isi form
       document.getElementById('videoLink').value = docData.videoLink || '';
       document.getElementById('targetLink').value = docData.targetLink || '';
 
@@ -490,14 +478,12 @@
         document.getElementById('bannerText').value = docData.settings.bannerText || "Tonton sampai habis untuk informasi penting!";
         document.getElementById('bannerButtonText').value = docData.settings.bannerButtonText || "Klik Di Sini!";
 
-        // update visibility
         document.getElementById('redirectSettings').classList.toggle('visible', document.getElementById('redirectEnabled').checked);
         document.getElementById('popupSettings').classList.toggle('visible', document.getElementById('popupEnabled').checked);
         document.getElementById('bannerSettings').classList.toggle('visible', document.getElementById('bannerEnabled').checked);
       }
 
       const embedUrl = convertToEmbed(docData.videoLink || '');
-      // methods info
       let methodsInfo = '';
       if (docData.settings) {
         methodsInfo = `<div style="margin-top:10px;font-size:0.8rem;color:var(--secondary);">`;
@@ -522,7 +508,6 @@
       `;
     }
 
-    // Save/update link (mengonversi TikTok ke long URL sebelum simpan)
     window.saveLink = async () => {
       let rawVideoLink = document.getElementById('videoLink').value.trim();
       const targetLink = document.getElementById('targetLink').value.trim();
@@ -530,7 +515,6 @@
       if(!rawVideoLink || !targetLink) { alert("Isi semua field"); return; }
       if(!isValidUrl(rawVideoLink) || !isValidUrl(targetLink)) { alert("Pastikan kedua link valid"); return; }
 
-      // ambil settings
       const redirectEnabled = document.getElementById('redirectEnabled').checked;
       const redirectTime = parseInt(document.getElementById('redirectTime').value) || 15;
       const popupEnabled = document.getElementById('popupEnabled').checked;
@@ -549,7 +533,6 @@
       document.querySelector('button[onclick="saveLink()"]').disabled = true;
 
       try {
-        // Jika link TikTok (pendek atau panjang), coba canonicalize ke long URL
         if (rawVideoLink.includes('tiktok.com') || rawVideoLink.includes('vm.tiktok.com') || rawVideoLink.includes('vt.tiktok.com')) {
           try {
             lazyText.textContent = 'Memproses link TikTok...';
@@ -558,12 +541,7 @@
             if (converted && converted.includes('/video/')) {
               rawVideoLink = converted;
               document.getElementById('videoLink').value = rawVideoLink;
-              console.log('TikTok converted to long URL:', rawVideoLink);
-            } else {
-              console.warn('Konversi TikTok tidak menghasilkan long URL, menyimpan apa adanya.');
             }
-          } catch (e) {
-            console.error('convertTikTokToLong error:', e);
           } finally {
             lazyIndicator.style.display = 'none';
           }
@@ -574,17 +552,8 @@
 
         let authLink;
         const settings = {
-          redirectEnabled,
-          redirectTime,
-          popupEnabled,
-          popupTime,
-          popupDuration,
-          popupTitle,
-          popupText,
-          popupButtonText,
-          bannerEnabled,
-          bannerText,
-          bannerButtonText
+          redirectEnabled, redirectTime, popupEnabled, popupTime, popupDuration,
+          popupTitle, popupText, popupButtonText, bannerEnabled, bannerText, bannerButtonText
         };
 
         if (snap.empty) {
@@ -596,15 +565,12 @@
             authLink,
             settings
           });
-          console.log('Dokumen baru dibuat dengan pengaturan:', settings);
         } else {
           authLink = snap.docs[0].data().authLink;
           const ref = doc(db, "links", snap.docs[0].id);
           await updateDoc(ref, { videoLink: rawVideoLink, targetLink, settings });
-          console.log('Dokumen diperbarui dengan pengaturan:', settings);
         }
 
-        // update preview
         const embedUrl = convertToEmbed(rawVideoLink);
         const finalLink = `${location.origin}/show.html?id=${authLink}`;
 
@@ -630,9 +596,7 @@
 
         notif.style.display = 'block';
         setTimeout(()=>{ notif.style.display = 'none'; }, 3000);
-
       } catch (err) {
-        console.error('Error saving link:', err);
         errorBox.textContent = "❌ Gagal simpan: " + (err.message || err);
         errorBox.style.display = 'block';
       } finally {
@@ -641,7 +605,6 @@
       }
     };
 
-    // copy fallback
     window.copyToClipboard = function(text) {
       navigator.clipboard?.writeText(text).then(()=>{ alert("Link berhasil disalin!"); })
       .catch(async () => {
@@ -660,7 +623,6 @@
       });
     };
 
-    // forgot password
     window.forgotPassword = async function() {
       const email = document.getElementById('email').value.trim();
       if (!email) return alert("Silakan masukkan email Anda terlebih dahulu");
@@ -669,21 +631,18 @@
         await sendPasswordResetEmail(auth, email);
         alert(`Email reset kata sandi telah dikirim ke ${email}. Silakan periksa inbox Anda.`);
       } catch (error) {
-        console.error("Error sending password reset email:", error);
         alert("Terjadi kesalahan: " + error.message);
       } finally { lazyIndicator.style.display = 'none'; }
     };
 
-    // logout
     window.logout = async function() {
       try {
         await signOut(auth);
-        document.getElementById('panel').style.display = 'none';
-        document.getElementById('authBox').style.display = 'block';
-        document.getElementById('email').value = ''; document.getElementById('password').value = '';
+        setAuthUI(false);
+        document.getElementById('email').value = '';
+        document.getElementById('password').value = '';
         alert("Anda telah berhasil logout");
       } catch (error) {
-        console.error("Error during logout:", error);
         alert("Terjadi kesalahan saat logout: " + error.message);
       }
     };
