@@ -54,6 +54,7 @@ export default async function handler(req, res) {
           image =
             (isHttpUrl(customThumb) ? customThumb : null) ||
             extractYouTubeThumbnail(videoLink) ||
+            (isTikTokUrl(videoLink) ? await fetchTikTokThumb(videoLink) : null) ||
             image;
         }
       }
@@ -110,6 +111,24 @@ function extractYouTubeThumbnail(url) {
   if (!url) return null;
   const match = url.match(/(?:v=|\/shorts\/|\/embed\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
   return match ? `https://i.ytimg.com/vi/${match[1]}/hqdefault.jpg` : null;
+}
+
+function isTikTokUrl(url) {
+  return /tiktok\.com|vm\.tiktok\.com|vt\.tiktok\.com/i.test(url || "");
+}
+
+async function fetchTikTokThumb(videoUrl) {
+  try {
+    const res = await fetch(
+      `https://www.tiktok.com/oembed?url=${encodeURIComponent(videoUrl)}`,
+      { signal: AbortSignal.timeout(2500) }
+    );
+    if (!res.ok) return null;
+    const data = await res.json();
+    return isHttpUrl(data?.thumbnail_url) ? data.thumbnail_url : null;
+  } catch {
+    return null;
+  }
 }
 
 function escapeHtml(value) {
